@@ -50,4 +50,4 @@ GitHub Actions runs a debug build on pushes and pull requests to `main`, and can
 4. Family Link / managed-device guidance (non-evasive)
 5. Exportable diagnostic report
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/SAFETY.md](docs/SAFETY.md).
+Research notes: [Secure Folder and Family Link](docs/RESEARCH_SECURE_FOLDER_FAMILY_LINK.md).\n\nSee [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/SAFETY.md](docs/SAFETY.md).
