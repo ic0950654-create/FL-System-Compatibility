@@ -124,3 +124,49 @@ Sources:
 
 Assessment:
 The device should be researched as **SM-A366B / OJM multi-CSC / MID active region**, not as Korean SM-A366N and not as UAE XSG solely because XSG appears in the string. Firmware lookup must use the exact SM-A366B + MID branch. Do not flash a different CSC or firmware as a Secure Folder workaround; changing CSC is not a verified way to remove the supervised-child-account restriction and may cause data loss or other problems.
+
+
+## Focused MID firmware and restriction analysis (2026-12-22)
+
+### Firmware branch verified
+
+For SM-A366B / MID, third-party firmware catalogs list:
+- A366BXXUCDZIF / CSC A366BOJMCDZIF: Android 17 / One UI 9.0, September 2026 security patch.
+- A366BXXSDDZK4 / CSC A366BOJMDDZK4: Android 17 / One UI 9.0, November 2026 security patch, binary revision D.
+
+Sources:
+- https://samfw.com/firmware/SM-A366B/MID
+- https://www.sammobile.com/samsung/galaxy-a36/firmware/SM-A366B/MID/download/A366BXXSDDZK4/2232478/
+- https://samfirm.shop/build/A366BXXUCDZIF
+
+These catalogs corroborate that the user's reported Android 17 / One UI 9.0 and MID branch exist. They do NOT identify the exact build installed on the user's phone. The service-provider string `SAOMC_A366B_OJM_MID_17_0005 / MID/MID,MID/XSG/MID` is not a complete AP build identifier.
+
+### CSC interpretation refinement
+
+The `OJM` package is a multi-CSC family that includes MID and XSG. MID is listed as Iraq / Middle East; XSG is United Arab Emirates. The slash-separated service-provider string contains several sales/SIM/network identifiers; do not assume every occurrence means the phone is simultaneously configured for both countries. The first displayed code is commonly the active sales/network CSC, but exact semantics can vary by firmware and SIM state.
+
+Sources:
+- https://www.sammobile.com/news/samsung-csc-codes-explained-country-carrier-list/
+- https://firmwareindex.com/regions/mid/
+
+### What the Family Link evidence actually says
+
+Samsung's Secure Folder moderator explicitly says that, on Android 14 / One UI 6.x and later, Secure Folder creation/installation is restricted on a phone using a **child Google account supervised by Family Link**, because Secure Folder could be used to bypass device-use restrictions. The moderator describes this as expected behavior and says to use a regular Google account rather than a child account. This is the strongest direct evidence found and is not specific to MID or to one Samsung model.
+
+Sources:
+- https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AD%EC%8B%9C-s/%EB%B3%B4%EC%95%88%ED%8F%B4%EB%8D%94%EC%82%AC%EC%9A%A9/td-p/28678072
+- https://community.samsung.com/in/conversations/galaxy-s/Secure-folder-not-open/r2_16745847?commentId=r2_16767881
+
+### Non-official claims: evidence quality
+
+A Reddit thread claims Shizuku + Canta can enable Secure Folder on some Family Link-supervised devices, but it does not provide reproducible evidence for SM-A366B / Android 17 / One UI 9.0 / MID. Treat this as an unverified anecdote, not a validated method.
+Source:
+- https://www.reddit.com/r/familylink/comments/1pbdztq/they_blocked_the_secure_folder/
+
+No MID-specific firmware flag, CSC toggle, or file-copy procedure was found that legitimately changes the child-account policy. Flashing MID/XSG firmware, changing CSC, or copying APKs should not be represented as a solution.
+
+### Next safe technical evidence to collect
+
+Ask the user for the AP / CP / CSC strings shown by dialing `*#1234#` in the Samsung Phone app (if supported on their device). These identify the exact installed firmware build; do not ask for IMEI, serial number, Google email, or other account identifiers.
+
+Then compare the installed AP build and CSC against the MID firmware catalog and record whether Secure Folder setup fails at the initial creation stage. Do not attempt to disable Family Link device-admin components or alter system policy enforcement.
