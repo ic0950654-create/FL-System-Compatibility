@@ -170,3 +170,30 @@ No MID-specific firmware flag, CSC toggle, or file-copy procedure was found that
 Ask the user for the AP / CP / CSC strings shown by dialing `*#1234#` in the Samsung Phone app (if supported on their device). These identify the exact installed firmware build; do not ask for IMEI, serial number, Google email, or other account identifiers.
 
 Then compare the installed AP build and CSC against the MID firmware catalog and record whether Secure Folder setup fails at the initial creation stage. Do not attempt to disable Family Link device-admin components or alter system policy enforcement.
+
+
+## Exact installed build identified by user (2026-12-22)
+
+The user supplied the full build number shown in Settings:
+`CP2A.260605.016.A366BXXSDDZK4`.
+
+This matches the firmware catalog entry for:
+- Model: SM-A366B
+- AP/PDA: A366BXXSDDZK4
+- CSC package: A366BOJMDDZK4
+- Region branch: MID (Iraq)
+- Android: 17
+- One UI: 9.0
+- Security patch: 2026-11-05
+- Firmware build date: 2026-11-11
+- Bootloader/binary revision: D
+
+The matching MID catalog entry explicitly reports the same full build number, `CP2A.260605.016.A366BXXSDDZK4`, and CSC `A366BOJMDDZK4`.
+
+Sources:
+- https://samfrew.com/download/Galaxy__A36__5G__/syvh/MID/A366BXXSDDZK4/A366BOJMDDZK4
+- https://samfw.com/firmware/SM-A366B/MID/A366BXXSDDZK4
+- https://www.sammobile.com/samsung/galaxy-a36/firmware/SM-A366B/MID/download/A366BXXSDDZK4/2232478/
+
+Assessment:
+The exact installed system build is now identified as the MID / OJM Android 17 / One UI 9.0 branch. This resolves the previously unknown exact AP build. It does not change the Family Link assessment: Samsung's stated child-account restriction is account/policy-related and no verified MID firmware flag or file-transfer workaround has been found.
