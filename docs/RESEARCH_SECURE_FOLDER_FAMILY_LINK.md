@@ -102,3 +102,25 @@ The Samsung moderator's Family Link restriction statement applies to Android 14 
 - https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AD%EC%8B%9C-s/%EB%B3%B4%EC%95%88%ED%8F%B4%EB%8D%94%EC%82%AC%EC%9A%A9/td-p/28678072
 
 No verified SM-A366B-specific non-official method to create Secure Folder while Family Link child-account supervision remains active was found.
+
+
+## Exact service-provider software string supplied by user
+
+User provided:
+`SAOMC_A366B_OJM_MID_17_0005`
+`MID/MID,MID/XSG/MID`
+
+Interpretation from Samsung CSC reference sources:
+- `A366B`: Galaxy A36 international model family.
+- `OJM`: multi-CSC firmware package family used across multiple Middle East / Africa regions.
+- `MID`: Iraq sales/active CSC in the OJM family (the exact string places MID immediately after OJM).
+- `XSG`: UAE CSC appears among the additional slash-separated SIM/network-related codes; its presence does not by itself mean the phone's active sales CSC is XSG.
+- `17_0005`: software customization version segment; do not interpret this alone as the full AP build number.
+
+Sources:
+- https://www.sammobile.com/news/samsung-csc-codes-explained-country-carrier-list/
+- https://firmwareindex.com/regions/mid/
+- https://www.sammobile.com/samsung/galaxy-a36/firmware/SM-A366B/MID/download/A366BXXUCDZIF/2111077/
+
+Assessment:
+The device should be researched as **SM-A366B / OJM multi-CSC / MID active region**, not as Korean SM-A366N and not as UAE XSG solely because XSG appears in the string. Firmware lookup must use the exact SM-A366B + MID branch. Do not flash a different CSC or firmware as a Secure Folder workaround; changing CSC is not a verified way to remove the supervised-child-account restriction and may cause data loss or other problems.
