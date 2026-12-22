@@ -197,3 +197,25 @@ Sources:
 
 Assessment:
 The exact installed system build is now identified as the MID / OJM Android 17 / One UI 9.0 branch. This resolves the previously unknown exact AP build. It does not change the Family Link assessment: Samsung's stated child-account restriction is account/policy-related and no verified MID firmware flag or file-transfer workaround has been found.
+
+
+## User-confirmed symptom classification (2026-12-22)
+
+The user selected both:
+1. Secure Folder is present in the Settings/menu, but tapping it produces an error.
+2. The displayed message explicitly refers to Family Link restrictions.
+
+This makes a generic missing-app/APK explanation unlikely. It is consistent with Samsung's published moderator explanation that Secure Folder creation/installation is restricted when Family Link child-account supervision is active on Android 14 / One UI 6.0 and later.
+
+Additional current Samsung documentation reviewed:
+- Samsung says Google Family Link and Samsung Parental Controls are separate systems; if either restricts an app, the app may remain unavailable. On One UI 9.0+, Samsung Parental Controls can also manage an Allowed apps list.
+- This is a possible second layer to distinguish, but the user's explicit Family Link error points directly to the Google Family Link restriction rather than proving a Samsung Parental Controls block.
+- No parent-side approval option specifically overriding the Secure Folder child-account restriction is documented in the sources reviewed.
+
+Sources:
+- https://www.samsung.com/us/support/answer/ANS10013460/
+- https://www.samsung.com/us/support/answer/ANS10002400/
+- https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AD%EC%8B%9C-s/%EB%B3%B4%EC%95%88%ED%8F%B4%EB%8D%94%EC%82%AC%EC%9A%A9/td-p/28678072
+
+Diagnostic conclusion:
+The symptom is now classified as a Family Link-related Secure Folder creation block, not a firmware mismatch. The exact SM-A366B / MID build is already verified, so no additional firmware/CSC change is indicated. Safe next step is to record the exact error text (without account details) and, if desired, ask Samsung Support to confirm whether any supported guardian approval exists for this exact Android 17 / One UI 9.0 configuration. Do not attempt to bypass or disable parental-control enforcement.
