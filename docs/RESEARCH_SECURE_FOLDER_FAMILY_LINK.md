@@ -237,3 +237,22 @@ Diagnostic update:
 
 Source:
 - https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AD%EC%8B%9C-s/%EB%B3%B4%EC%95%88%ED%8F%B4%EB%8D%94%EC%82%AC%EC%9A%A9/td-p/28678072
+
+
+## Additional non-official method verification (2026-12-23)
+
+A fresh search for the exact Galaxy A36 / SM-A366B / Android 17 / One UI 9.0 combination did not surface a reproducible report demonstrating that Secure Folder can be created while the Google account remains Family Link-supervised.
+
+Relevant findings:
+- Samsung's device-specific SM-A366B software feed confirms build A366BXXSDDZK4 is Android 17, released 2026-11-30 with the 2026-11-05 security patch. It also lists a later A366BXXSEDZL1 release dated 2026-12-21. The later update is a security update; no evidence says it changes the Family Link Secure Folder policy.
+- Galaxy A36 user documentation describes Secure Folder as a protected Knox-backed area and warns that OS/software modification can cause Secure Folder to lock or become inaccessible. This makes system-file replacement/root-style modification a particularly unreliable path for the user's stated goal.
+- A community GitHub issue about SM-A366E / One UI 9 mentions root-related tooling in comments, but it is not an SM-A366B Secure Folder / Family Link success report and does not validate a solution. It is not evidence that root or Shizuku enables Secure Folder under supervision.
+- Shizuku/Canta remains an anecdotal lead from unrelated Family Link discussions only. No device-specific, repeatable proof was found.
+
+Sources:
+- Samsung SM-A366B update feed: https://doc.samsungmobile.com/SM-A366B/033040250414/mlt.html
+- Galaxy A36 user guide: https://device.report/m/9e3ff756ba2195ca444e249b4f7552c6cf1707879693702d1f0adac5816609bf.pdf
+- Community issue (different model, not Secure Folder proof): https://github.com/BuSung-dev/Root-My-Galaxy/issues/703
+
+Conclusion:
+No verified non-official method has been found for this exact device/build while Family Link supervision remains active. This project will not attempt to disable or evade Family Link enforcement, alter privileged system components, or use root/ADB/third-party tools to bypass the restriction. Safe work can continue on read-only device diagnostics and ordinary USB file transfer; neither should be described as enabling Secure Folder.
