@@ -4,8 +4,8 @@ A transparent Android diagnostic app for understanding device information and co
 
 ## Project status
 
-**Stage:** Initial scaffold  
-**Implementation status:** Source scaffold committed; not yet built or tested on a physical device.
+**Stage:** Initial Android app scaffold + automated debug build workflow  
+**Implementation status:** Source files and CI workflow committed. The first GitHub Actions build must still run successfully, and the APK must be tested on a physical device before release.
 
 ## What this project does
 
@@ -22,9 +22,25 @@ A transparent Android diagnostic app for understanding device information and co
 
 Changing an app label or manifest flag does not grant system signing, privileged permissions, or trusted system status.
 
-## Build
+## Build locally
 
-Open this project in Android Studio, allow Gradle sync, then run the `app` configuration on an Android device or emulator.
+Requirements: Android Studio, JDK 17, Android SDK Platform 35, and Gradle 8.9.
+
+From the repository root:
+
+```bash
+gradle --no-daemon assembleDebug
+```
+
+The debug APK is generated at:
+
+```
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+## Automated build
+
+GitHub Actions runs a debug build on pushes and pull requests to `main`, and can also be started manually from the Actions tab. The generated APK is uploaded as a workflow artifact.
 
 ## Planned modules
 
