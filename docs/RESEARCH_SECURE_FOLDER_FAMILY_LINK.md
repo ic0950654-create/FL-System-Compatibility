@@ -80,3 +80,25 @@ Sources:
 - No reliable non-official report found in this search demonstrates a working Secure Folder creation method on Galaxy A36 / Android 17 / One UI 9.0 while Family Link supervision remains active.
 - Do not infer that the Windows file-transfer tool can override this account-level restriction. ADB/file copying cannot create trusted Samsung/Google system authorization.
 - The next safe diagnostic is to identify whether the user's block is specifically Google's supervised child-account policy or a separate Samsung Parental Controls app-approval state. Record the exact on-screen wording and the phone's model/build string; do not ask the user to expose account identifiers.
+
+
+## Device-specific follow-up: SM-A366B
+
+User confirmed the device model is **SM-A366B** (Galaxy A36 5G international model), not Korean SM-A366N.
+
+Search findings:
+- Samsung's official update feed for SM-A366B reports Android 17 build A366BXXSEDZL1, released 2026-12-21, security patch 2026-12-05.
+  Source: https://doc.samsungmobile.com/SM-A366B/033040250414/mlt.html
+- SamMobile lists A366BXXUCDZIF as Android 17 / One UI 9.0 for multiple CSC regions, including MM1 and EUX.
+  Sources:
+  - https://www.sammobile.com/samsung/galaxy-a36/firmware/SM-A366B/MM1/download/A366BXXUCDZIF/2111075/
+  - https://www.sammobile.com/samsung/galaxy-a36/firmware/SM-A366B/EUX/download/A366BXXUCDZIF/2111070/
+- Samsung Knox's supported-device list includes Galaxy A36 5G model variants, including SM-A366B.
+  Source: https://www.samsungknox.com/en/knox-platform/supported-devices/kme
+
+Important caveat: SM-A366B is a model variant, not a complete region/firmware identification. The active CSC / service-provider software version and exact build number are still needed to identify the precise regional firmware branch. Do not assume MM1, EUX, or the newest listed build is installed on the user's phone.
+
+The Samsung moderator's Family Link restriction statement applies to Android 14 / One UI 6.0 and later generally, not only Korean model SM-A366N. It therefore remains relevant to SM-A366B on Android 17 / One UI 9.0:
+- https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AD%EC%8B%9C-s/%EB%B3%B4%EC%95%88%ED%8F%B4%EB%8D%94%EC%82%AC%EC%9A%A9/td-p/28678072
+
+No verified SM-A366B-specific non-official method to create Secure Folder while Family Link child-account supervision remains active was found.
