@@ -47,3 +47,36 @@ It must not:
 - Exact Galaxy A36 model variant, Android version, and One UI version in the user's current setup.
 - Whether the restriction message appears during Secure Folder setup, or whether the Secure Folder entry is absent/disabled.
 - Whether Samsung or Google has since added a guardian-controlled exception for this feature. No confirmed current exception was found in the sources checked.
+
+
+## Follow-up: Galaxy A36 / Android 17 / One UI 9.0 (2026-12-22)
+
+The user reports their Galaxy A36 is on Android 17 / One UI 9.0. Samsung's update feed for Korean model SM-A366N confirms Android 17 and a December 17, 2026 build (A366NKSSBDZL1). Third-party firmware reporting identifies the One UI 9.0 rollout for A36.
+
+Sources:
+- Samsung firmware notice: https://doc.samsungmobile.com/SM-A366N/034262250721/kor.html
+- SamMobile A36 One UI 9.0 report: https://www.sammobile.com/news/galaxy-a36-gets-stable-one-ui-9-0-android-17-update/
+
+### Community research (non-official)
+
+- A Samsung Members thread from August 2024 contains a user discussion asking whether Family Link prevents Secure Folder. A Secure Folder moderator replied that child Google accounts supervised by Family Link are restricted from creating/installing Secure Folder on Android 14 / One UI 6.x and later. This is consistent with Samsung's later help answer.
+  Source: https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AD%EC%8B%9C-s/%EB%B3%B4%EC%95%88%ED%8F%B4%EB%8D%94%EC%82%AC%EC%9A%A9/td-p/28678072
+- A recent Reddit thread contains anecdotal Secure Folder / Family Link comments, but no verified A36 + Android 17 method.
+  Source: https://www.reddit.com/r/familylink/comments/1ymk29g/this_sucks/
+- Search results also surfaced wiki/forum pages describing older bypass exploits. Those are not validated for A36 / Android 17 / One UI 9.0, and some are explicitly described as patched. No exploit instructions are copied into this project.
+
+### One UI 9 parental-control distinction
+
+Samsung support documentation says One UI 9.0 and later supports Samsung Account Family / Samsung Parental Controls app-allowance management, which is separate from Google Family Link. This may explain additional app-blocking behavior, but the documentation does not say that approving Secure Folder in Samsung Parental Controls overrides Google's child-account restriction.
+
+Sources:
+- https://www.samsung.com/us/support/answer/ANS10013460/
+- https://www.samsung.com/us/support/answer/ANS10002400/
+
+### Updated assessment
+
+- The reported Android 17 / One UI 9.0 version is plausible and corroborated for the Korean A36 variant.
+- The baseline Samsung restriction still applies to supervised child Google accounts on Android 14 / One UI 6.0 and later, according to Samsung's published moderator guidance.
+- No reliable non-official report found in this search demonstrates a working Secure Folder creation method on Galaxy A36 / Android 17 / One UI 9.0 while Family Link supervision remains active.
+- Do not infer that the Windows file-transfer tool can override this account-level restriction. ADB/file copying cannot create trusted Samsung/Google system authorization.
+- The next safe diagnostic is to identify whether the user's block is specifically Google's supervised child-account policy or a separate Samsung Parental Controls app-approval state. Record the exact on-screen wording and the phone's model/build string; do not ask the user to expose account identifiers.
