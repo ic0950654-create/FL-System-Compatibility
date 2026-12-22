@@ -219,3 +219,21 @@ Sources:
 
 Diagnostic conclusion:
 The symptom is now classified as a Family Link-related Secure Folder creation block, not a firmware mismatch. The exact SM-A366B / MID build is already verified, so no additional firmware/CSC change is indicated. Safe next step is to record the exact error text (without account details) and, if desired, ask Samsung Support to confirm whether any supported guardian approval exists for this exact Android 17 / One UI 9.0 configuration. Do not attempt to bypass or disable parental-control enforcement.
+
+
+## Approximate exact on-device error wording supplied by user (2026-12-22)
+
+The user recalls the Secure Folder error as:
+`패밀리 링크로 관리되는 계정이므로 보안폴더를 생성할 수 없습니다`
+(The user said this is the remembered wording, not a fresh screenshot/transcription.)
+
+This wording directly identifies a Family Link-managed account as the stated reason Secure Folder creation is blocked. Combined with the user's confirmation that the Secure Folder menu exists but displays an error, it strongly matches Samsung's published guidance about child Google accounts supervised by Family Link on Android 14 / One UI 6.0 and later.
+
+Diagnostic update:
+- No indication from this wording that the MID/OJM firmware branch is defective.
+- No indication that installing/copying a Secure Folder APK would address the block.
+- Remaining evidence gap: exact wording is recalled approximately and has not yet been verified from a screenshot because the device is currently in Family Link downtime.
+- When access is available, verify the wording if convenient; no need to repeat firmware checks already completed.
+
+Source:
+- https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AD%EC%8B%9C-s/%EB%B3%B4%EC%95%88%ED%8F%B4%EB%8D%94%EC%82%AC%EC%9A%A9/td-p/28678072
